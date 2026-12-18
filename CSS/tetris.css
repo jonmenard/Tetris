@@ -25,5 +25,24 @@
 #tetris{
 	border: solid 2px black;
 	position: relative;
-	
+
+}
+
+/* Embedded on the portfolio games page: the card above the frame already shows the title. */
+#top {
+	display: none;
+}
+
+/* Narrow frames (phones): let the board use the full frame width. The page script sets the canvas height to 90% of
+   the window, which leaves the board about 86% of a narrow frame, so the canvas is sized by width here. Wider frames
+   keep the script's sizing, because a width-sized canvas would not shrink under the page's zoom fit. */
+@media (max-width: 480px) {
+	html { border: 0; }
+	.gameHolder { max-width: 100%; }
+	#tetrisContainer { width: 100%; }
+	/* The game's line break above the canvas adds an empty 18px row inside the embed on phones. */
+	#tetrisContainer > br { display: none; }
+	#tetris { width: calc(100% - 4px) !important; height: auto !important; max-height: none !important; }
+	/* The script sizes the start buttons from the board width; a wider board would let them run over its left edge. */
+	.tetrisButton { font-size: 12px !important; }
 }
